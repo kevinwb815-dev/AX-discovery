@@ -22,7 +22,7 @@ const DEFAULT_FAQS = [
   },
   {
     q: "Q. 준비물이 있나요?",
-    a: "A. 실습 및 온라인 시험 응시를 위한 <strong>개인 노트북</strong>과 본인 확인용 <strong>신분증</strong>을 반드시 지참해 주셔야 합니다."
+    a: "A. 실습 및 온라인 시험 응시를 위한 개인 노트북과 본인 확인용 신분증을 반드시 지참해 주셔야 합니다."
   },
   {
     q: "Q. 점심 식사나 주차가 지원되나요?",
@@ -75,31 +75,49 @@ export default function App() {
             className="text-xl md:text-2xl text-gray-400 font-medium tracking-tight mb-12 max-w-2xl mx-auto"
           />
 
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="mt-4 relative inline-block"
-          >
+          <div className="mt-4 flex flex-col md:flex-row gap-4 items-center justify-center relative w-full max-w-4xl mx-auto">
             {isAdmin && (
               <button 
                 onClick={(e) => {
                   const url = prompt("버튼 클릭 시 이동할 외부 URL을 입력하세요.", blocks['global-cta-link'] || '#register');
                   if (url !== null) updateBlock('global-cta-link', url);
                 }}
-                className="absolute -top-12 right-0 z-50 text-xs px-3 py-1.5 bg-black border border-[var(--color-cyan-glow)] text-[var(--color-cyan-glow)] rounded-full shadow-[0_0_10px_rgba(0,240,255,0.3)] hover:bg-[var(--color-cyan-glow)] hover:text-black transition-all"
+                className="absolute -top-12 right-0 md:right-1/2 md:translate-x-1/2 z-50 text-xs px-3 py-1.5 bg-black border border-[var(--color-cyan-glow)] text-[var(--color-cyan-glow)] rounded-full shadow-[0_0_10px_rgba(0,240,255,0.3)] hover:bg-[var(--color-cyan-glow)] hover:text-black transition-all"
               >
-                🔗 접속 링크 설정
+                🔗 1기 & 2기 접속 링크 설정 (공통)
               </button>
             )}
-            <a href={blocks['global-cta-link'] || '#register'} onClick={(e) => isAdmin && e.preventDefault()} className="inline-flex flex-col items-center justify-center p-[2px] rounded-xl bg-gradient-to-r from-[var(--color-neon-blue)] to-[var(--color-cyan-glow)] group">
-              <span className="flex flex-col items-center justify-center px-8 py-4 bg-[var(--color-navy)] rounded-[10px] group-hover:bg-opacity-0 transition-all duration-300">
-                <span className="text-xl font-bold text-white mb-1 group-hover:text-black transition-colors flex items-center gap-2">
-                  <Editable id="block-cta-hero-btn" tagName="span" initialHtml="[1기 특별가로 합류하기 (잔여석 확인)]" /> <ChevronRight size={20} />
+            
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="relative inline-block w-full md:w-auto"
+            >
+              <a href={blocks['global-cta-link'] || '#register'} onClick={(e) => isAdmin && e.preventDefault()} className="inline-flex flex-col items-center justify-center p-[2px] rounded-xl bg-gradient-to-r from-gray-700 to-gray-500 group w-full md:w-auto">
+                <span className="flex flex-col items-center justify-center px-8 py-4 bg-[var(--color-navy)] rounded-[10px] group-hover:bg-opacity-80 transition-all duration-300 w-full">
+                  <span className="text-xl font-bold text-gray-300 mb-1 group-hover:text-white transition-colors flex items-center gap-2">
+                    <Editable id="block-cta-hero-btn" tagName="span" initialHtml="AX 전략기획 전문가 2급 자격증 과정 1기" /> <ChevronRight size={20} />
+                  </span>
+                  <Editable id="block-cta-hero-desc" tagName="span" className="text-xs text-gray-400 group-hover:text-gray-300 transition-colors" initialHtml="모집 마감: 6/12(금) | 교육 일정: 6/20(토) - 6/21(일)" />
                 </span>
-                <Editable id="block-cta-hero-desc" tagName="span" className="text-xs text-gray-400 group-hover:text-gray-800 transition-colors" initialHtml="모집 마감: 6/12(금) | 교육 일정: 6/20(토) - 6/21(일)" />
-              </span>
-            </a>
-          </motion.div>
+              </a>
+            </motion.div>
+
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="relative inline-block w-full md:w-auto"
+            >
+              <a href={blocks['global-cta-link'] || '#register'} onClick={(e) => isAdmin && e.preventDefault()} className="inline-flex flex-col items-center justify-center p-[2px] rounded-xl bg-gradient-to-r from-[var(--color-neon-blue)] to-[var(--color-cyan-glow)] group w-full md:w-auto shadow-[0_0_20px_rgba(0,240,255,0.2)]">
+                <span className="flex flex-col items-center justify-center px-8 py-4 bg-[var(--color-navy)] rounded-[10px] group-hover:bg-opacity-0 transition-all duration-300 w-full">
+                  <span className="text-xl font-bold text-white mb-1 group-hover:text-black transition-colors flex items-center gap-2">
+                    <Editable id="block-cta-hero-btn-2" tagName="span" initialHtml="AX 전략기획 전문가 2급 자격증 과정 2기" /> <ChevronRight size={20} />
+                  </span>
+                  <Editable id="block-cta-hero-desc-2" tagName="span" className="text-xs text-gray-400 group-hover:text-gray-800 transition-colors" initialHtml="모집 마감 : 7/10(금) | 교육 일정 : 7/18(토)- 7/19(일)" />
+                </span>
+              </a>
+            </motion.div>
+          </div>
         </motion.div>
       </section>
       </SectionWrapper>
@@ -253,60 +271,119 @@ export default function App() {
     'logistics': (
       <SectionWrapper id="logistics" key="logistics" label="결제/신청 배너">
         <section id="register" className="relative z-10 py-32 px-6">
-        <div className="max-w-4xl mx-auto bg-gradient-to-b from-[#111827] to-[#050b14] p-1 rounded-3xl shadow-[0_0_80px_rgba(0,112,243,0.15)]">
-          <div className="bg-[#0a0f1d] rounded-[22px] p-8 md:p-12 border border-white/5 relative overflow-hidden">
+        <div className="max-w-4xl mx-auto flex flex-col gap-8">
+          <div className="bg-gradient-to-b from-[#111827] to-[#050b14] p-1 rounded-3xl shadow-[0_0_80px_rgba(0,112,243,0.15)] relative overflow-hidden">
+            <div className="bg-[#0a0f1d] rounded-[22px] p-8 md:p-12 border border-white/5 relative z-10 h-full flex flex-col">
             {/* Urgency glow */}
             <div className="absolute top-0 right-0 w-64 h-64 bg-red-500/10 blur-[100px] rounded-full"></div>
 
-            <div className="flex flex-col md:flex-row gap-12">
-              <div className="flex-1">
-                <Editable id="block-25" tagName="h3" className="text-2xl font-bold mb-6 text-glow" initialHtml="1기 한정 혜택 (소수정예 12명)" />
-                <div className="glass-card bg-red-500/5 border-red-500/20 p-6 rounded-2xl mb-8">
-                  <Editable id="block-26" tagName="div" className="text-gray-400 line-through mb-1" initialHtml="정가: 1,600,000원 (수강료 150만 원 + 응시료 10만 원)" />
-                  <Editable id="block-27" tagName="div" className="text-3xl font-black text-[var(--color-cyan-glow)]" initialHtml="1기 특별 할인가: 1,000,000원<br/><span class='text-lg text-white font-medium'>총 60만 원 Save</span>" />
+            <div className="flex flex-col md:flex-row gap-12 flex-1">
+              <div className="flex-1 flex flex-col">
+                <Editable id="block-25" tagName="h3" className="text-2xl font-bold mb-6 text-glow" initialHtml="1기 (선착순 마감)" />
+                <div className="glass-card bg-gray-500/5 border-gray-500/20 p-6 rounded-2xl mb-8 flex-1">
+                  <Editable id="block-26" tagName="div" className="text-gray-400 line-through mb-1" initialHtml="정가: 1,600,000원<br/><span class='text-sm'>(수강료 150만 원 + 응시료 10만 원)</span>" />
+                  <Editable id="block-27" tagName="div" className="text-3xl font-black text-white" initialHtml="1기 특별 할인가:<br/><span class='text-[var(--color-cyan-glow)]'>1,000,000원</span>" />
                 </div>
                 
-                <div className="relative">
+                <div className="relative mt-auto">
                   {isAdmin && (
                     <button 
                       onClick={(e) => {
-                        const url = prompt("버튼 클릭 시 이동할 외부 URL을 입력하세요.", blocks['global-cta-link'] || '#register');
-                        if (url !== null) updateBlock('global-cta-link', url);
+                        const url = prompt("버튼 클릭 시 이동할 외부 URL을 입력하세요.", blocks['global-cta-link-1'] || '#register');
+                        if (url !== null) updateBlock('global-cta-link-1', url);
                       }}
                       className="absolute -top-10 right-0 z-50 text-xs px-3 py-1.5 bg-black border border-[var(--color-cyan-glow)] text-[var(--color-cyan-glow)] rounded-full shadow-[0_0_10px_rgba(0,240,255,0.3)] hover:bg-[var(--color-cyan-glow)] hover:text-black transition-all"
                     >
-                      🔗 접속 링크 설정
+                      🔗 1기 접속 링크 설정
                     </button>
                   )}
-                  <a href={blocks['global-cta-link'] || '#register'} onClick={(e) => isAdmin && e.preventDefault()} className="block text-center w-full py-5 rounded-xl bg-gradient-to-r from-[var(--color-neon-blue)] to-[var(--color-cyan-glow)] text-black font-black text-xl hover:shadow-[0_0_30px_rgba(0,240,255,0.4)] transition-all transform hover:-translate-y-1">
-                    <Editable id="block-cta-footer-btn" tagName="span" initialHtml="[AX 생존게임에 합류하기 (결제 바로가기)]" />
+                  <a href={blocks['global-cta-link-1'] || '#register'} onClick={(e) => isAdmin && e.preventDefault()} className="block text-center w-full py-5 rounded-xl bg-gradient-to-r from-gray-700 to-gray-500 text-white font-black text-xl hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] transition-all transform hover:-translate-y-1">
+                    <Editable id="block-cta-footer-btn-1" tagName="span" initialHtml="1기 수강 신청" />
                   </a>
                 </div>
               </div>
 
               <div className="flex-1 space-y-4 text-gray-300 self-center">
                 <div className="flex gap-4 border-b border-white/10 pb-4">
-                  <div className="w-24 text-gray-500 font-medium">모집 인원</div>
-                  <Editable id="block-28" tagName="div" className="flex-1 font-semibold text-white" initialHtml="단 12명 (선착순 마감)" />
+                  <div className="w-24 text-gray-500 font-medium shrink-0">모집 인원</div>
+                  <Editable id="block-28" tagName="div" className="flex-1 font-semibold text-white" initialHtml="선착순 마감" />
                 </div>
                 <div className="flex gap-4 border-b border-white/10 pb-4">
-                  <div className="w-24 text-gray-500 font-medium">모집 기한</div>
+                  <div className="w-24 text-gray-500 font-medium shrink-0">모집 기한</div>
                   <Editable id="block-29" tagName="div" className="flex-1" initialHtml="5/13(수) ~ 6/12(금)" />
                 </div>
                 <div className="flex gap-4 border-b border-white/10 pb-4">
-                  <div className="w-24 text-gray-500 font-medium">교육 일정</div>
+                  <div className="w-24 text-gray-500 font-medium shrink-0">교육 일정</div>
                   <Editable id="block-30" tagName="div" className="flex-1" initialHtml="6/20(토) ~ 6/21(일) 10:00~18:00<br/><span class='text-sm text-gray-400'>(13H 교육 + 1H 온라인 자격시험)</span>" />
                 </div>
                 <div className="flex gap-4 border-b border-white/10 pb-4">
-                  <div className="w-24 text-gray-500 font-medium">교육 장소</div>
+                  <div className="w-24 text-gray-500 font-medium shrink-0">교육 장소</div>
                   <Editable id="block-31" tagName="div" className="flex-1" initialHtml="더와이랩 1004호 (100% 오프라인)" />
                 </div>
                 <div className="flex gap-4 rounded-xl">
-                  <div className="w-24 text-gray-500 font-medium">결과 발표</div>
-                  <Editable id="block-32" tagName="div" className="flex-1" initialHtml="7/6(월) ~ 7/10(금) 더와이랩 홈페이지 확인 가능" />
+                  <div className="w-24 text-gray-500 font-medium shrink-0">결과 발표</div>
+                  <Editable id="block-32" tagName="div" className="flex-1" initialHtml="7/6(월) ~ 7/10(금)<br/>더와이랩 홈페이지 확인 가능" />
                 </div>
               </div>
             </div>
+          </div>
+
+          <div className="bg-gradient-to-b from-[#111827] to-[#050b14] p-1 rounded-3xl shadow-[0_0_80px_rgba(0,112,243,0.15)] relative overflow-hidden">
+            <div className="bg-[#0a0f1d] rounded-[22px] p-8 md:p-12 border border-white/5 relative z-10 h-full flex flex-col">
+              {/* Urgency glow */}
+              <div className="absolute top-0 right-0 w-64 h-64 bg-[var(--color-neon-blue)] opacity-10 blur-[100px] rounded-full pointer-events-none"></div>
+
+              <div className="flex flex-col md:flex-row gap-12 flex-1">
+                <div className="flex-1 flex flex-col">
+                  <Editable id="block-25-2" tagName="h3" className="text-2xl font-bold mb-6 text-glow" initialHtml="2기 한정 혜택" />
+                  <div className="glass-card bg-[var(--color-neon-blue)]/5 border-[var(--color-neon-blue)]/20 p-6 rounded-2xl mb-8 flex-1">
+                    <Editable id="block-26-2" tagName="div" className="text-gray-400 line-through mb-1" initialHtml="정가: 1,600,000원<br/><span class='text-sm'>(수강료 150만 원 + 응시료 10만 원)</span>" />
+                    <Editable id="block-27-2" tagName="div" className="text-3xl font-black text-white" initialHtml="2기 특별 할인가:<br/><span class='text-[var(--color-cyan-glow)]'>1,300,000원</span>" />
+                  </div>
+                  
+                  <div className="relative mt-auto">
+                    {isAdmin && (
+                      <button 
+                        onClick={(e) => {
+                          const url = prompt("버튼 클릭 시 이동할 외부 URL을 입력하세요.", blocks['global-cta-link-2'] || '#register');
+                          if (url !== null) updateBlock('global-cta-link-2', url);
+                        }}
+                        className="absolute -top-10 right-0 z-50 text-xs px-3 py-1.5 bg-black border border-[var(--color-cyan-glow)] text-[var(--color-cyan-glow)] rounded-full shadow-[0_0_10px_rgba(0,240,255,0.3)] hover:bg-[var(--color-cyan-glow)] hover:text-black transition-all"
+                      >
+                        🔗 2기 접속 링크 설정
+                      </button>
+                    )}
+                    <a href={blocks['global-cta-link-2'] || '#register'} onClick={(e) => isAdmin && e.preventDefault()} className="block text-center w-full py-5 rounded-xl bg-gradient-to-r from-[var(--color-neon-blue)] to-[var(--color-cyan-glow)] text-black font-black text-xl hover:shadow-[0_0_30px_rgba(0,240,255,0.4)] transition-all transform hover:-translate-y-1">
+                      <Editable id="block-cta-footer-btn-2" tagName="span" initialHtml="2기 수강 신청" />
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex-1 space-y-4 text-gray-300 self-center">
+                  <div className="flex gap-4 border-b border-white/10 pb-4">
+                    <div className="w-24 text-gray-500 font-medium shrink-0">모집 인원</div>
+                    <Editable id="block-28-2" tagName="div" className="flex-1 font-semibold text-white" initialHtml="선착순 마감" />
+                  </div>
+                  <div className="flex gap-4 border-b border-white/10 pb-4">
+                    <div className="w-24 text-gray-500 font-medium shrink-0">모집 기한</div>
+                    <Editable id="block-29-2" tagName="div" className="flex-1" initialHtml="~ 7/10(금)" />
+                  </div>
+                  <div className="flex gap-4 border-b border-white/10 pb-4">
+                    <div className="w-24 text-gray-500 font-medium shrink-0">교육 일정</div>
+                    <Editable id="block-30-2" tagName="div" className="flex-1" initialHtml="7/18(토) ~ 7/19(일) 10:00~18:00<br/><span class='text-sm text-gray-400'>(13H 교육 + 1H 온라인 자격시험)</span>" />
+                  </div>
+                  <div className="flex gap-4 border-b border-white/10 pb-4">
+                    <div className="w-24 text-gray-500 font-medium shrink-0">교육 장소</div>
+                    <Editable id="block-31-2" tagName="div" className="flex-1" initialHtml="더와이랩 1004호 (100% 오프라인)" />
+                  </div>
+                  <div className="flex gap-4 rounded-xl">
+                    <div className="w-24 text-gray-500 font-medium shrink-0">결과 발표</div>
+                    <Editable id="block-32-2" tagName="div" className="flex-1" initialHtml="7/27(월) ~ 7/31(금)<br/>더와이랩 홈페이지 확인 가능" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
           </div>
         </div>
       </section>
@@ -325,12 +402,27 @@ export default function App() {
           </div>
 
           {isAdmin && (
-            <div className="text-center mt-8">
+            <div className="text-center mt-8 flex justify-center gap-4">
               <button 
                 onClick={addFaq}
                 className="text-sm px-4 py-2 rounded border border-white/20 text-gray-400 hover:text-white hover:border-white/50 transition-colors"
               >
                 + 관리자: FAQ 추가하기
+              </button>
+              <button 
+                onClick={async () => {
+                  const { collection, addDoc, getFirestore } = await import('firebase/firestore');
+                  const db = getFirestore();
+                  let order = faqs.length;
+                  for (const f of DEFAULT_FAQS) {
+                    await addDoc(collection(db, 'faqs'), {
+                      ...f, order: order++, isDeleted: false, updatedAt: new Date().toISOString()
+                    });
+                  }
+                }}
+                className="text-sm px-4 py-2 rounded border border-blue-500/50 bg-blue-500/10 text-blue-400 hover:text-blue-300 hover:bg-blue-500/20 transition-colors"
+              >
+                기본 FAQ 복원
               </button>
             </div>
           )}
