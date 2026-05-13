@@ -1,0 +1,110 @@
+{
+  "entities": {
+    "ContentBlock": {
+      "title": "Content Block",
+      "description": "Represents an inline editable text block on the landing page.",
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "string"
+        },
+        "isDeleted": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["content", "isDeleted", "updatedAt"]
+    },
+    "FAQ": {
+      "title": "FAQ Item",
+      "description": "Represents an FAQ entry.",
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "string"
+        },
+        "a": {
+          "type": "string"
+        },
+        "order": {
+          "type": "number"
+        },
+        "isDeleted": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["q", "a", "order", "isDeleted", "updatedAt"]
+    },
+    "PageSection": {
+      "title": "Page Section",
+      "description": "Represents a dynamic section added to the page.",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["FeatureGrid", "ContentSplit", "BigCTA"]
+        },
+        "order": {
+          "type": "number"
+        },
+        "isDeleted": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["type", "order", "isDeleted", "updatedAt"]
+    }
+    "LayoutConfig": {
+      "title": "Layout Config",
+      "description": "Defines the order and visibility of sections on the landing page.",
+      "type": "object",
+      "properties": {
+        "order": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "hidden": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "required": ["order", "hidden"]
+    }
+  },
+  "firestore": {
+    "/config/layout": {
+      "schema": {
+        "$ref": "#/entities/LayoutConfig"
+      },
+      "description": "Stores layout configuration."
+    },
+    "/content_blocks/{blockId}": {
+      "schema": {
+        "$ref": "#/entities/ContentBlock"
+      },
+      "description": "Stores editable text fragments."
+    },
+    "/faqs/{faqId}": {
+      "schema": {
+        "$ref": "#/entities/FAQ"
+      },
+      "description": "Stores FAQs for the landing page."
+    },
+    "/sections/{sectionId}": {
+      "schema": {
+        "$ref": "#/entities/PageSection"
+      },
+      "description": "Stores dynamically added sections for the landing page."
+    }
+  }
+}
