@@ -13,28 +13,33 @@ import { CurriculumSection } from './components/sections/CurriculumSection';
 import { FeaturesSection } from './components/sections/FeaturesSection';
 import { OutcomesSection } from './components/sections/OutcomesSection';
 import { InstructorSection } from './components/sections/InstructorSection';
+import { DigitalBadgeSection } from './components/sections/DigitalBadgeSection';
 import { SectionWrapper } from './components/SectionWrapper';
 
 const DEFAULT_FAQS = [
   {
     q: "Q. 자격시험은 어떻게 진행되나요?",
-    a: "A. 2일차 교육 종료 후 즉시 진행되며, 개별 노트북을 활용한 온라인 시험(객관식 50문항, 60분)으로 진행됩니다."
+    a: "A. 시험은 2일차 17시~18시(1H)에 진행됩니다. 수강생이 개별 지참한 노트북을 활용하여 온라인으로 실시되며, 총 60분 동안 객관식 50문항을 풀이하게 됩니다."
   },
   {
-    q: "Q. 준비물이 있나요?",
-    a: "A. 실습 및 온라인 시험 응시를 위한 개인 노트북과 본인 확인용 신분증을 반드시 지참해 주셔야 합니다."
+    q: "Q. 교육 및 시험 참석 시 준비물이 있나요?",
+    a: "A. 원활한 실습 및 온라인 시험 응시를 위해 개인 노트북을 반드시 지참하셔야 합니다. 또한, 응시자 본인 확인을 위한 신분증도 꼭 챙겨주시기 바랍니다."
   },
   {
-    q: "Q. 점심 식사나 주차가 지원되나요?",
-    a: "A. 점심 식사는 별도로 제공되지 않습니다. 주차는 건물 내 유료 주차(30분당 1,500원)가 가능하나, 대중교통 이용을 적극 권장해 드립니다."
+    q: "Q. 점심 식사 및 주차는 지원되나요?",
+    a: "A. 점심 식사는 별도로 제공되지 않습니다. 주차의 경우 건물 내 유료 주차장(30분당 1,500원)을 이용하실 수 있으나, 주차 비용이 발생하고 공간이 협소할 수 있으므로 가급적 대중교통 이용을 적극 권장해 드립니다."
   },
   {
     q: "Q. 1급과 2급 자격증의 차이는 무엇인가요?",
-    a: "A. 2급은 실무 단위의 워크플로우를 구조화하고 AI 도구를 활용해 업무 효율화를 실행하는 실무자 과정입니다. 2급 취득 후 응시 가능한 1급은 전사적 차원의 AX 마스터플랜 수립 및 AI 프로젝트를 총괄(PM)하는 최고 전문가 수준의 능력을 검정합니다."
+    a: "A. 2급 (실무자 과정): 실무 단위의 워크플로우를 구조화하고, AI 도구를 활용해 실제 업무 효율화를 실행할 수 있는 능력을 검정합니다.\n\n1급 (최고 전문가 과정): 2급 취득 후 응시 가능합니다. 전사적 차원의 AX(AI 전환) 마스터플랜을 수립하고, AI 프로젝트를 총괄(PM)할 수 있는 최고 전문가 수준의 역량을 검정합니다."
   },
   {
-    q: "Q. 시험 중 부정행위를 하면 어떻게 되나요?",
-    a: "A. 당해 검정은 즉시 중지 및 무효 처리되며, 향후 3년간 자격검정 시험 응시 자격이 정지됩니다."
+    q: "Q. 시험 중 부정행위 적발 시 어떤 불이익이 있나요?",
+    a: "A. 시험 중 부정행위가 적발될 경우, 해당 검정은 즉시 중지 및 무효 처리됩니다. 아울러 적발된 시점으로부터 향후 3년간 본 자격검정 시험에 대한 응시 자격이 엄격히 정지됩니다."
+  },
+  {
+    q: "Q. 기타 문의 사항은 어디로 연락하면 되나요?",
+    a: "A. 이메일(k0ng815@naver.com)로 문의 내용을 남겨주시면 담당자가 확인 후, 영업일 기준 1~2일 내로 상세히 답변해 드리겠습니다."
   }
 ];
 
@@ -66,13 +71,13 @@ export default function App() {
           <Editable id="block-2" 
             tagName="h1"
             initialHtml="AI 도구만 배우다 끝날 것인가, <br/>비즈니스를 혁신할 것인가?"
-            className="text-5xl md:text-7xl font-black tracking-tighter leading-[1.1] mb-8 text-glow-blue"
+            className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter leading-[1.2] md:leading-[1.1] mb-8 text-glow-blue"
           />
 
           <Editable id="block-3" 
             tagName="p"
             initialHtml="지금 당장 당신의 업무를 10배 빠르게 만들지 못한다면, <br class='hidden md:block'/> 그 AI 교육은 실패한 것입니다."
-            className="text-xl md:text-2xl text-gray-400 font-medium tracking-tight mb-12 max-w-2xl mx-auto"
+            className="text-lg sm:text-xl md:text-2xl text-gray-400 font-medium tracking-tight mb-12 max-w-2xl mx-auto px-4"
           />
 
           <div className="mt-4 flex flex-col md:flex-row gap-4 items-center justify-center relative w-full max-w-4xl mx-auto">
@@ -93,12 +98,12 @@ export default function App() {
               whileTap={{ scale: 0.95 }}
               className="relative inline-block w-full md:w-auto"
             >
-              <a href={blocks['global-cta-link'] || '#register'} onClick={(e) => isAdmin && e.preventDefault()} className="inline-flex flex-col items-center justify-center p-[2px] rounded-xl bg-gradient-to-r from-gray-700 to-gray-500 group w-full md:w-auto">
-                <span className="flex flex-col items-center justify-center px-8 py-4 bg-[var(--color-navy)] rounded-[10px] group-hover:bg-opacity-80 transition-all duration-300 w-full">
-                  <span className="text-xl font-bold text-gray-300 mb-1 group-hover:text-white transition-colors flex items-center gap-2">
+              <a href={blocks['global-cta-link'] || '#register'} onClick={(e) => isAdmin && e.preventDefault()} className="inline-flex flex-col items-center justify-center p-[2px] rounded-xl bg-gradient-to-r from-[var(--color-neon-blue)] to-[var(--color-cyan-glow)] group w-full md:w-auto shadow-[0_0_20px_rgba(0,240,255,0.2)]">
+                <span className="flex flex-col items-center justify-center px-8 py-4 bg-[var(--color-navy)] rounded-[10px] group-hover:bg-opacity-0 transition-all duration-300 w-full">
+                  <span className="text-xl font-bold text-white mb-1 group-hover:text-black transition-colors flex items-center gap-2">
                     <Editable id="block-cta-hero-btn" tagName="span" initialHtml="AX 전략기획 전문가 2급 자격증 과정 1기" /> <ChevronRight size={20} />
                   </span>
-                  <Editable id="block-cta-hero-desc" tagName="span" className="text-xs text-gray-400 group-hover:text-gray-300 transition-colors" initialHtml="모집 마감: 6/12(금) | 교육 일정: 6/20(토) - 6/21(일)" />
+                  <Editable id="block-cta-hero-desc" tagName="span" className="text-xs text-gray-400 group-hover:text-gray-800 transition-colors" initialHtml="모집 마감: 6/12(금) | 교육 일정: 6/20(토) - 6/21(일)" />
                 </span>
               </a>
             </motion.div>
@@ -130,12 +135,12 @@ export default function App() {
             <Editable id="block-4" 
               tagName="h2"
               initialHtml='"기존의 뻔한 자격증, 실무에서 한 번이라도 써본 적 있습니까?"'
-              className="text-3xl md:text-5xl font-extrabold tracking-tight mb-6"
+              className="text-2xl sm:text-3xl md:text-5xl font-extrabold tracking-tight mb-6"
             />
             <Editable id="block-5" 
               tagName="p"
               initialHtml="단순한 프롬프트 작성법이나 툴 사용법을 가르치는 학원식 교육이 아닙니다.<br/>우리는 기술이 아닌, 현업 담당자의 <strong>진짜 페인포인트(Pain-point)</strong>에서 출발합니다."
-              className="text-lg text-gray-400"
+              className="text-base sm:text-lg text-gray-400"
             />
           </div>
 
@@ -235,6 +240,7 @@ export default function App() {
     'features': <SectionWrapper id="features" key="features" label="특장점"><FeaturesSection /></SectionWrapper>,
     'outcomes': <SectionWrapper id="outcomes" key="outcomes" label="과정 기대효과"><OutcomesSection /></SectionWrapper>,
     'curriculum': <SectionWrapper id="curriculum" key="curriculum" label="커리큘럼"><CurriculumSection /></SectionWrapper>,
+    'digital-badge': <SectionWrapper id="digital-badge" key="digital-badge" label="디지털 배지"><DigitalBadgeSection /></SectionWrapper>,
     'certification': (
       <SectionWrapper id="certification" key="certification" label="자격증 안내">
         <section className="relative z-10 py-32 px-6">
@@ -270,19 +276,20 @@ export default function App() {
     'instructor': <SectionWrapper id="instructor" key="instructor" label="강사 소개"><InstructorSection /></SectionWrapper>,
     'logistics': (
       <SectionWrapper id="logistics" key="logistics" label="결제/신청 배너">
-        <section id="register" className="relative z-10 py-32 px-6">
-        <div className="max-w-4xl mx-auto flex flex-col gap-8">
+        <section id="register" className="relative z-10 py-16 md:py-20 px-6 scroll-mt-24 md:scroll-mt-32">
+        <div className="max-w-4xl mx-auto flex flex-col gap-6 md:gap-8">
           <div className="bg-gradient-to-b from-[#111827] to-[#050b14] p-1 rounded-3xl shadow-[0_0_80px_rgba(0,112,243,0.15)] relative overflow-hidden">
-            <div className="bg-[#0a0f1d] rounded-[22px] p-8 md:p-12 border border-white/5 relative z-10 h-full flex flex-col">
+            <div className="bg-[#0a0f1d] rounded-[22px] p-6 md:p-10 border border-white/5 relative z-10 h-full flex flex-col">
             {/* Urgency glow */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-red-500/10 blur-[100px] rounded-full"></div>
+            <div className="absolute top-0 right-0 w-64 h-64 bg-[var(--color-neon-blue)] opacity-10 blur-[100px] rounded-full pointer-events-none"></div>
 
             <div className="flex flex-col md:flex-row gap-12 flex-1">
               <div className="flex-1 flex flex-col">
                 <Editable id="block-25" tagName="h3" className="text-2xl font-bold mb-6 text-glow" initialHtml="1기 (선착순 마감)" />
-                <div className="glass-card bg-gray-500/5 border-gray-500/20 p-6 rounded-2xl mb-8 flex-1">
-                  <Editable id="block-26" tagName="div" className="text-gray-400 line-through mb-1" initialHtml="정가: 1,600,000원<br/><span class='text-sm'>(수강료 150만 원 + 응시료 10만 원)</span>" />
-                  <Editable id="block-27" tagName="div" className="text-3xl font-black text-white" initialHtml="1기 특별 할인가:<br/><span class='text-[var(--color-cyan-glow)]'>1,000,000원</span>" />
+                <div className="glass-card bg-[var(--color-neon-blue)]/5 border-[var(--color-neon-blue)]/20 p-5 md:p-6 rounded-2xl mb-6 md:mb-8 flex-1">
+                  <Editable id="block-26-v2" tagName="div" className="text-gray-400 line-through mb-1" initialHtml="정가: 1,600,000원<br/><span class='text-xs md:text-sm'>(수강료 150만 원 + 응시료 10만 원)</span>" />
+                  <style>{`#block-27-v4, #block-27-v4 * { color: white !important; }`}</style>
+                  <Editable id="block-27-v4" tagName="div" className="text-2xl md:text-3xl font-black !text-white" initialHtml="1기 특별 할인가:<br/>1,000,000원 (vat 포함)" />
                 </div>
                 
                 <div className="relative mt-auto">
@@ -297,7 +304,7 @@ export default function App() {
                       🔗 1기 접속 링크 설정
                     </button>
                   )}
-                  <a href={blocks['global-cta-link-1'] || '#register'} onClick={(e) => isAdmin && e.preventDefault()} className="block text-center w-full py-5 rounded-xl bg-gradient-to-r from-gray-700 to-gray-500 text-white font-black text-xl hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] transition-all transform hover:-translate-y-1">
+                  <a href={blocks['global-cta-link-1'] || '#register'} onClick={(e) => isAdmin && e.preventDefault()} className="block text-center w-full py-5 rounded-xl bg-gradient-to-r from-[var(--color-neon-blue)] to-[var(--color-cyan-glow)] text-black font-black text-xl hover:shadow-[0_0_30px_rgba(0,240,255,0.4)] transition-all transform hover:-translate-y-1">
                     <Editable id="block-cta-footer-btn-1" tagName="span" initialHtml="1기 수강 신청" />
                   </a>
                 </div>
@@ -329,16 +336,17 @@ export default function App() {
           </div>
 
           <div className="bg-gradient-to-b from-[#111827] to-[#050b14] p-1 rounded-3xl shadow-[0_0_80px_rgba(0,112,243,0.15)] relative overflow-hidden">
-            <div className="bg-[#0a0f1d] rounded-[22px] p-8 md:p-12 border border-white/5 relative z-10 h-full flex flex-col">
+            <div className="bg-[#0a0f1d] rounded-[22px] p-6 md:p-10 border border-white/5 relative z-10 h-full flex flex-col">
               {/* Urgency glow */}
               <div className="absolute top-0 right-0 w-64 h-64 bg-[var(--color-neon-blue)] opacity-10 blur-[100px] rounded-full pointer-events-none"></div>
 
               <div className="flex flex-col md:flex-row gap-12 flex-1">
                 <div className="flex-1 flex flex-col">
                   <Editable id="block-25-2" tagName="h3" className="text-2xl font-bold mb-6 text-glow" initialHtml="2기 한정 혜택" />
-                  <div className="glass-card bg-[var(--color-neon-blue)]/5 border-[var(--color-neon-blue)]/20 p-6 rounded-2xl mb-8 flex-1">
-                    <Editable id="block-26-2" tagName="div" className="text-gray-400 line-through mb-1" initialHtml="정가: 1,600,000원<br/><span class='text-sm'>(수강료 150만 원 + 응시료 10만 원)</span>" />
-                    <Editable id="block-27-2" tagName="div" className="text-3xl font-black text-white" initialHtml="2기 특별 할인가:<br/><span class='text-[var(--color-cyan-glow)]'>1,300,000원</span>" />
+                  <div className="glass-card bg-[var(--color-neon-blue)]/5 border-[var(--color-neon-blue)]/20 p-5 md:p-6 rounded-2xl mb-6 md:mb-8 flex-1">
+                    <Editable id="block-26-2-v2" tagName="div" className="text-gray-400 line-through mb-1" initialHtml="정가: 1,600,000원<br/><span class='text-xs md:text-sm'>(수강료 150만 원 + 응시료 10만 원)</span>" />
+                    <style>{`#block-27-2-v4, #block-27-2-v4 * { color: white !important; }`}</style>
+                    <Editable id="block-27-2-v4" tagName="div" className="text-2xl md:text-3xl font-black !text-white" initialHtml="2기 특별 할인가:<br/>1,000,000원 (vat 포함)" />
                   </div>
                   
                   <div className="relative mt-auto">
@@ -411,14 +419,20 @@ export default function App() {
               </button>
               <button 
                 onClick={async () => {
-                  const { collection, addDoc, getFirestore } = await import('firebase/firestore');
+                  if (!confirm('기존 FAQ가 모두 삭제되고 기본 세팅으로 덮어씁니다. 계속하시겠습니까?')) return;
+                  const { collection, getDocs, deleteDoc, doc, addDoc, getFirestore } = await import('firebase/firestore');
                   const db = getFirestore();
-                  let order = faqs.length;
+                  const snap = await getDocs(collection(db, 'faqs'));
+                  for (const d of snap.docs) {
+                    await deleteDoc(doc(db, 'faqs', d.id));
+                  }
+                  let order = 0;
                   for (const f of DEFAULT_FAQS) {
                     await addDoc(collection(db, 'faqs'), {
                       ...f, order: order++, isDeleted: false, updatedAt: new Date().toISOString()
                     });
                   }
+                  alert('복원되었습니다. 페이지를 새로고침 해주세요.');
                 }}
                 className="text-sm px-4 py-2 rounded border border-blue-500/50 bg-blue-500/10 text-blue-400 hover:text-blue-300 hover:bg-blue-500/20 transition-colors"
               >
@@ -432,10 +446,20 @@ export default function App() {
     )
   };
 
-  const DEFAULT_LAYOUT = ['hero', 'features', 'reality', 'outcomes', 'curriculum', 'certification', 'instructor', 'impact', 'logistics', 'faq'];
+  const DEFAULT_LAYOUT = ['hero', 'features', 'reality', 'outcomes', 'curriculum', 'digital-badge', 'certification', 'instructor', 'impact', 'logistics', 'faq'];
 
-  const activeOrder = layoutOrder.length > 0 ? layoutOrder : DEFAULT_LAYOUT;
+  let activeOrder = layoutOrder.length > 0 ? [...layoutOrder] : [...DEFAULT_LAYOUT];
+  
+  // Force insert digital-badge if it's missing from a saved layoutOrder
+  if (layoutOrder.length > 0 && !activeOrder.includes('digital-badge')) {
+      const idx = activeOrder.indexOf('curriculum');
+      if (idx !== -1) activeOrder.splice(idx + 1, 0, 'digital-badge');
+      else activeOrder.push('digital-badge');
+  }
+
   const allIds = new Set(activeOrder);
+  // Ensure new static sections added later (like 'faq') aren't hidden forever if layoutOrder was saved previously
+  DEFAULT_LAYOUT.forEach(id => allIds.add(id));
   sections.forEach(sec => allIds.add(sec.id));
 
   return (

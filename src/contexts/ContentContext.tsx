@@ -170,7 +170,7 @@ export const ContentProvider = ({ children }: { children: React.ReactNode }) => 
     }
   };
 
-  const getActiveOrder = () => layoutOrder.length > 0 ? layoutOrder : ['hero', 'features', 'reality', 'outcomes', 'curriculum', 'certification', 'instructor', 'impact', 'logistics', 'faq'];
+  const getActiveOrder = () => layoutOrder.length > 0 ? layoutOrder : ['hero', 'features', 'reality', 'outcomes', 'curriculum', 'digital-badge', 'certification', 'instructor', 'impact', 'logistics', 'faq'];
 
   const moveSectionUp = async (id: string) => {
     let newOrder = [...getActiveOrder()];

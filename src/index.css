@@ -11,6 +11,10 @@
   --color-cyan-glow: #00f0ff;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background-color: var(--color-navy);
   color: white;
